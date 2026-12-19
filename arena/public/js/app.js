@@ -241,20 +241,31 @@ class Page {
 
   // --- rendering -------------------------------------------------------------------
 
+  // Redraw a panel only when its data changed, so a form the visitor is typing in, or a
+  // button they are about to press, is never replaced under them.
+  changed(name, data) {
+    const key = JSON.stringify(data);
+    this.keys ||= {};
+    if (this.keys[name] === key) return false;
+    this.keys[name] = key;
+    return true;
+  }
+
   render() {
     if (!this.state) return;
-    this.renderHeader();
-    this.renderMap();
-    this.renderTile();
-    this.renderClan();
-    this.renderStandings();
-    this.renderFeed();
+    const s = this.state;
+    this.clockEnds = Date.now() + s.season.seconds_left * 1000;
+    if (this.changed("header", [s.season.id, s.season.mode, s.last_winner])) this.renderHeader();
+    if (this.changed("map", [s.tiles, s.clans.map((c) => [c.id, c.color]), s.me?.attackable_tile_ids, this.selected, [...this.pulse]])) this.renderMap();
+    if (this.changed("tile", [s.tiles.find((t) => t.id === this.selected), s.me?.attackable_tile_ids, s.me?.clan_id])) this.renderTile();
+    if (this.changed("clan", [s.me, Api.invite(), this.lastBaseCode])) this.renderClan();
+    if (this.changed("standings", [s.standings, s.clans])) this.renderStandings();
+    if (this.changed("feed", this.feed)) this.renderFeed();
   }
 
   renderHeader() {
     const s = this.state.season;
     $("#season-label").textContent = `Season ${s.id} · ${s.mode === "blitz" ? "Blitz" : "Normal"}`;
-    this.clockEnds = Date.now() + s.seconds_left * 1000;
     const w = this.state.last_winner;
     const crown = $("#crown");
     crown.replaceChildren();
@@ -334,8 +345,7 @@ class Page {
 
   select(id) {
     this.selected = id;
-    this.renderMap();
-    this.renderTile();
+    this.render();
     $("#tile-panel").scrollIntoView?.({ block: "nearest", behavior: "smooth" });
   }
 

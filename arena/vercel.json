@@ -120,5 +120,6 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "node scripts/build-seed.mjs"
 }

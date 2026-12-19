@@ -263,6 +263,7 @@ const vercel = {
   $schema: "https://openapi.vercel.sh/vercel.json",
   cleanUrls: false,
   outputDirectory: "public",
+  buildCommand: "node scripts/build-seed.mjs",
   functions: { "api/index.js": { includeFiles: "{schema.sql,lib/**}" } },
   rewrites: [
     { source: "/api/:path*", destination: "/api/index?route=api/:path*" },

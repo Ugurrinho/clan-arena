@@ -16,10 +16,13 @@ const DEMO_CLANS = [
 ];
 
 export async function seedDemo() {
-const existing = (await query("SELECT count(*)::int AS n FROM seasons")).rows[0].n;
+// Seed only an arena nobody plays in yet: no clans. An empty season made by an early
+// request is cleared first.
+const existing = (await query("SELECT count(*)::int AS n FROM clans")).rows[0].n;
 if (existing) {
-  return { ok: false, reason: "The arena already has seasons." };
+  return { ok: false, reason: "The arena already has clans." };
 } else {
+  await query("DELETE FROM feed; DELETE FROM clan_points; DELETE FROM badges; DELETE FROM duel_questions; DELETE FROM duels; DELETE FROM tiles; DELETE FROM seasons;");
   await tx(async (db) => {
     for (const [id, name, motto, color] of DEMO_CLANS) {
       await db.query(

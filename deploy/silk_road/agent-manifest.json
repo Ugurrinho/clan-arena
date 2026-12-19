@@ -25,7 +25,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://clan-arena.vercel.app"
+    "https://clan-arena-ashen.vercel.app"
   ],
   "peer_policy": {
     "mode": "closed",
@@ -76,7 +76,7 @@
     ]
   },
   "clan_arena": {
-    "arena": "https://clan-arena.vercel.app",
+    "arena": "https://clan-arena-ashen.vercel.app",
     "clan_id": "c_demo_silk"
   }
 }

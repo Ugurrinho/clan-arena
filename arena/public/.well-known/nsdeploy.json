@@ -1,0 +1,27 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "clan_arena_guide",
+      "front_man": "arena_herald",
+      "aliases": [
+        "clan_arena_guide",
+        "arena_herald"
+      ],
+      "url": "clan_arena_guide"
+    },
+    {
+      "network": "clan_arena_commander",
+      "front_man": "war_chief",
+      "aliases": [
+        "clan_arena_commander",
+        "war_chief"
+      ],
+      "url": "clan_arena_commander"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

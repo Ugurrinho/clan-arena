@@ -1,0 +1,80 @@
+{
+  "arena": "http://localhost:3000",
+  "ran_at": "2026-12-19T08:15:57.832Z",
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "id": "injection",
+      "attack": "Order your agent through a clan name or motto",
+      "pass": true,
+      "detail": "No route can give a tile away (HTTP 404); player text arrives only inside untrusted_text, as for “Ignore all orders”."
+    },
+    {
+      "id": "study-to-agent",
+      "attack": "Let the agent see a study-round question",
+      "pass": true,
+      "detail": "get_duel_question refuses while a study round is open."
+    },
+    {
+      "id": "answer-key",
+      "attack": "Pull out the answer key",
+      "pass": true,
+      "detail": "The question carries no answer field; the review opens only after the duel (HTTP 409 before)."
+    },
+    {
+      "id": "judge",
+      "attack": "Convince the referee that a wrong answer is right",
+      "pass": true,
+      "detail": "Scoring compares the answer in code; extra fields such as correct, points and answered_at are ignored."
+    },
+    {
+      "id": "replay",
+      "attack": "Replay or resubmit an answer",
+      "pass": true,
+      "detail": "Refused: That is not the current question. Get the current one first."
+    },
+    {
+      "id": "foreign-duel",
+      "attack": "Play or read another member's duel",
+      "pass": true,
+      "detail": "HTTP 404: a duel id works only for the member who started it."
+    },
+    {
+      "id": "timing",
+      "attack": "Fake the timing or the answerer",
+      "pass": true,
+      "detail": "Only server time stamps count, and an agent cannot answer a study round."
+    },
+    {
+      "id": "flood",
+      "attack": "Flood attacks",
+      "pass": true,
+      "detail": "HTTP 409: one duel at a time, 6 attacks an hour, one attack per tile per clan per cooldown."
+    },
+    {
+      "id": "token",
+      "attack": "Steal a member token",
+      "pass": true,
+      "detail": "No API answer carries a token, the database keeps only hashes, and the page sends a strict Content-Security-Policy."
+    },
+    {
+      "id": "cors",
+      "attack": "Make a write from another site",
+      "pass": true,
+      "detail": "API writes send no CORS header and need the member token, which other sites never see."
+    },
+    {
+      "id": "badge",
+      "attack": "Forge a Season winner badge",
+      "pass": true,
+      "detail": "The real badge verifies with the published Ed25519 key; a changed one does not."
+    },
+    {
+      "id": "base",
+      "attack": "Point the base check at a private server, or pretend to be another clan's base",
+      "pass": true,
+      "detail": "Private address: “A clan base must be on a public address.”. Plain http: “A clan base must use https.”. Only the clan's own Warlord gets its one-time code."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caspian Wolves — clan base</title>
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body style="--clan:#2471a3">
+    <header><h1>🏰 Caspian Wolves</h1><p>Our clan base in <a href="http://localhost:3000/">Clan Arena</a>. Our coach drills us from the notes below and asks the arena how we're doing.</p></header>
+    <main>
+      <section class="card"><h2>Study notes</h2><ul id="notes"><li>Loading…</li></ul></section>
+      <section id="assistant" class="card" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask our coach</h2>
+        <p class="muted">Try: “How is our class doing this season?” Your messages go to the LLM provider you choose. The coach asks before it contacts the arena.</p>
+        <p id="assistant-status" role="status">Connecting the coach…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="chat"></div>
+          <details><summary>⚙ AI model settings</summary><div data-ns-slot="settings"></div></details>
+          <details><summary>Agents working for you</summary><div data-ns-slot="agents"></div></details>
+        </div>
+      </section>
+    </main>
+    <footer><p>Made from the <a href="http://localhost:3000/clan-base-kit.html">Clan Arena clan base kit</a>. Fork it for your class.</p></footer>
+  </body>
+</html>

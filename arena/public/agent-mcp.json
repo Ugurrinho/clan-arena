@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "clan_arena_commander",
+  "front_man": "war_chief",
+  "available": false,
+  "reason": "The agents run in the visitor's browser; the arena's server only keeps score."
+}

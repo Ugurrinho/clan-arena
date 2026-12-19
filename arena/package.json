@@ -1,0 +1,24 @@
+{
+  "name": "clan-arena",
+  "version": "1.0.0",
+  "description": "Clan Arena: classes fight for a hex map of 12 subjects, side by side with their AI agents.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build.mjs",
+    "seed": "node scripts/seed.mjs",
+    "attacks": "node tests/attacks.mjs",
+    "keygen": "node scripts/keygen.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

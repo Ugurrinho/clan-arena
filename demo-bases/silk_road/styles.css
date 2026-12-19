@@ -1,0 +1,14 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; }
+body { margin: 0; background: #10151f; color: #e9eef7; line-height: 1.5; }
+header, main, footer { max-width: 900px; margin: 0 auto; padding: 16px 20px; }
+header { border-bottom: 3px solid var(--clan); }
+a { color: #8fb3ff; }
+.card { background: #182031; border: 1px solid #2c3a55; border-radius: 14px; padding: 16px; margin: 16px 0; }
+#notes { padding-left: 18px; }
+#notes li { margin-bottom: 10px; }
+#notes p { margin: 2px 0; }
+.muted { color: #9aa7bd; font-size: .9rem; }
+#agent-app { --ns-font: system-ui, sans-serif; --ns-bg: #121a2a; --ns-fg: #e9eef7; --ns-primary: #3d6fd6; --ns-accent: #3d6fd6; --ns-border: #2c3a55; --ns-panelbg: #182031; --ns-msgbg: #1f2a40; --ns-muted: #9aa7bd; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 460px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+details summary { cursor: pointer; padding: 6px 0; }

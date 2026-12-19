@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "silk_road_coach"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

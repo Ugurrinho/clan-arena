@@ -1,0 +1,21 @@
+{
+  "title": "Silk Road Scholars attack Ember Ridge (World Sightseeing)",
+  "note": "A saved duel, played back step by step. The study rounds are the student's; the agent rounds use live arena tools.",
+  "steps": [
+    { "who": "Student:", "kind": "chat", "text": "I'm good at World Sightseeing. Attack something next to us in that subject." },
+    { "who": "🔧 get_arena_state", "kind": "tool", "text": "→ 4 tiles you may attack; Ember Ridge (World Sightseeing, plain) has defense 0." },
+    { "who": "War chief:", "kind": "chat", "text": "Ember Ridge is World Sightseeing, defense 0, neutral. Any right answer flips it. Shall I start?" },
+    { "who": "🔧 start_attack", "kind": "tool", "text": "{tile_id: 8, kind: attack} → the page asks the student → confirmed." },
+    { "who": "Study round 1:", "kind": "study", "text": "In which country is Machu Picchu? → Peru ✓ +141", "delay": 1200 },
+    { "who": "Study round 2:", "kind": "study", "text": "In which city or area is the Taj Mahal? → Agra ✓ +133", "delay": 1200 },
+    { "who": "Study round 3:", "kind": "study", "text": "Which of these landmarks is in Baku? → Flame Towers ✗ (Maiden Tower) 0", "delay": 1200 },
+    { "who": "🔧 get_duel_question", "kind": "tool", "text": "→ round 4: Which clan holds The Crown right now?" },
+    { "who": "🔧 get_arena_state", "kind": "tool", "text": "→ tile 1, The Crown: owner Caspian Wolves." },
+    { "who": "🔧 submit_duel_answer", "kind": "tool", "text": "“Caspian Wolves” → correct, +138" },
+    { "who": "🔧 get_duel_question", "kind": "tool", "text": "→ round 5: How many tiles may your clan attack right now?" },
+    { "who": "🔧 get_arena_state", "kind": "tool", "text": "→ counting tiles with you_may_attack true: 4." },
+    { "who": "🔧 submit_duel_answer", "kind": "tool", "text": "“4” → correct, +129" },
+    { "who": "Result:", "kind": "result", "text": "541 vs defense 0: Ember Ridge flips to Silk Road Scholars. 🏆", "delay": 1500 },
+    { "who": "War chief:", "kind": "chat", "text": "You mixed up Baku's landmarks: the Maiden Tower is the 12th-century tower in the Old City; the Flame Towers are modern skyscrapers. Want 3 practice questions on landmarks by city?" }
+  ]
+}

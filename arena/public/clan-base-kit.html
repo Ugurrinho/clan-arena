@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clan base kit — Clan Arena</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <header class="top"><a class="brand" href="./">⚔ Clan Arena</a><nav><a href="./">Back to the map</a><a href="about.html">How it works</a></nav></header>
+    <main class="doc">
+      <h1>Run your class's own clan base</h1>
+      <p>A clan base is a small agentic website of your class's own: the teacher's study notes, a coach agent that drills students on them, and live arena standings and badge checks from the arena's <code>clan_arena_guide</code> network. It is a static site: any host works, such as a free Vercel project.</p>
+      <h2>Steps</h2>
+      <ol>
+        <li>Copy the <code>clan-base-kit</code> folder from the Clan Arena repository.</li>
+        <li>Edit <code>base.config.json</code>: your class name, a network name such as <code>class_7b_coach</code>, your clan id (shown to the Warlord), the arena's address and your base's address.</li>
+        <li>Write your study notes in <code>notes.json</code>.</li>
+        <li>Run <code>node build.mjs</code>. It writes the coach network, the manifest, the page and <code>vercel.json</code>, and checks them.</li>
+        <li>Deploy the folder over https.</li>
+        <li>On the arena, as Warlord, open “Link your clan base site”, give the base address and get a one-time code.</li>
+        <li>Put the code in <code>/.well-known/clan-arena.json</code> on the base, redeploy, and press “Finish the check”. Your clan gets a verified base mark and a link on the standings.</li>
+      </ol>
+      <h2>How the arena checks a base</h2>
+      <p>Plain code, no model: it fetches <code>/.well-known/clan-arena.json</code> and the base's manifest over https only, from public addresses only, with no redirects, a 64 KB limit and a 5-second timeout. The code must match, and the manifest must list a network that calls <code>clan_arena_guide</code>. A base can't claim to be another clan, because only that clan's Warlord gets the code.</p>
+      <h2>Featured bases</h2>
+      <p>The arena's war chief may ask a featured base's coach for a study tip, after the visitor agrees on a consent card. Featured bases are a short list in the arena's <code>allowed_peers</code>, added by hand.</p>
+    </main>
+  </body>
+</html>

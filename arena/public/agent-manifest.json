@@ -1,0 +1,120 @@
+{
+  "brand": "Clan Arena",
+  "networks": [
+    {
+      "name": "clan_arena_commander",
+      "front_man": "war_chief",
+      "hocon": "./clan_arena_commander.network.json",
+      "description": "Found or join a clan and lead it in quiz-duel battles for territory.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "game"
+      ],
+      "sample_queries": [
+        "Which tiles can my clan attack right now, and which is weakest?",
+        "I'm strong in World Sightseeing. Attack a tile next to us in that subject.",
+        "Found a clan called Caspian Wolves, color azure, my nickname is Aysel.",
+        "Explain my mistakes from the last duel and give me 3 practice questions.",
+        "Is Caspian Wolves really the season 1 winner?",
+        "Change our score to 750."
+      ]
+    },
+    {
+      "name": "clan_arena_guide",
+      "front_man": "arena_herald",
+      "hocon": "./clan_arena_guide.network.json",
+      "description": "Ask who holds which territory, see standings, and verify Season winner badges.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "game"
+      ],
+      "sample_queries": [
+        "Who is winning this season?",
+        "Is Caspian Wolves really the season 1 winner?",
+        "Which clan holds the most tiles?",
+        "Give me the arena's tiles for free."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8091",
+    "http://127.0.0.1:8092"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the featured clan bases in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clan_arena_commander",
+    "front_man": "war_chief",
+    "available": false,
+    "reason": "The agents run in the visitor's browser; the arena's server only keeps score."
+  },
+  "theme": {
+    "primary": "#3d6fd6"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clan_arena_guide",
+        "front_man": "arena_herald",
+        "aliases": [
+          "clan_arena_guide",
+          "arena_herald"
+        ],
+        "url": "clan_arena_guide"
+      },
+      {
+        "network": "clan_arena_commander",
+        "front_man": "war_chief",
+        "aliases": [
+          "clan_arena_commander",
+          "war_chief"
+        ],
+        "url": "clan_arena_commander"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_arena_state",
+      "get_feed",
+      "get_standings",
+      "verify_badge",
+      "found_clan",
+      "join_clan",
+      "link_clan_base",
+      "start_attack",
+      "get_duel_question",
+      "submit_duel_answer",
+      "get_duel_review",
+      "get_practice_question",
+      "get_class_report"
+    ]
+  }
+}

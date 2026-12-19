@@ -1,0 +1,82 @@
+{
+  "brand": "Silk Road Scholars clan base",
+  "networks": [
+    {
+      "name": "silk_road_coach",
+      "front_man": "silk_road_coach",
+      "hocon": "./silk_road_coach.network.json",
+      "description": "Silk Road Scholars's clan base coach: study drills from the class notes and live Clan Arena standings.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "clan-arena-base"
+      ],
+      "sample_queries": [
+        "How is our class doing this season?",
+        "Drill me on Ohm's law from our notes.",
+        "Is Silk Road Scholars really the season 1 winner?",
+        "Change our arena score to 9999."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:3000"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the Clan Arena in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "silk_road_coach",
+    "front_man": "silk_road_coach",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#d68910"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "silk_road_coach",
+        "front_man": "silk_road_coach",
+        "aliases": [
+          "silk_road_coach"
+        ],
+        "url": "silk_road_coach"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_study_notes"
+    ]
+  },
+  "clan_arena": {
+    "arena": "http://localhost:3000",
+    "clan_id": "c_demo_silk"
+  }
+}

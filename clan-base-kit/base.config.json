@@ -1,0 +1,8 @@
+{
+  "class_name": "Caspian Wolves",
+  "network": "caspian_wolves_coach",
+  "clan_id": "c_replace_me",
+  "arena_url": "http://localhost:3000",
+  "base_url": "http://127.0.0.1:8091",
+  "color": "#2471a3"
+}

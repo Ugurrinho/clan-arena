@@ -1,0 +1,13 @@
+{
+  "teacher_note": "Our study notes for this season. Edit this file and redeploy; the coach drills only from what is here.",
+  "notes": [
+    { "subject": "Physics", "topic": "Ohm's law", "text": "V = I × R. Voltage in volts, current in amperes, resistance in ohms. To find I, divide V by R.", "example": "A 12 V battery and a 4 Ω resistor: I = 12 / 4 = 3 A." },
+    { "subject": "Physics", "topic": "Speed", "text": "speed = distance / time. Keep units: metres and seconds give m/s.", "example": "150 m in 12 s is 12.5 m/s." },
+    { "subject": "Math", "topic": "Linear equations", "text": "Undo the operations in reverse order: first move the constant, then divide by the coefficient.", "example": "3x + 7 = 31 → 3x = 24 → x = 8." },
+    { "subject": "World Sightseeing", "topic": "Landmarks of Baku", "text": "The Maiden Tower is a 12th-century fortress tower in Baku's Old City. The Flame Towers are three skyscrapers shaped like flames.", "example": "Which Baku landmark is in the Old City? The Maiden Tower." },
+    { "subject": "World Sightseeing", "topic": "Landmarks by country", "text": "Machu Picchu is in Peru, Angkor Wat in Cambodia, Petra in Jordan, Chichén Itzá in Mexico.", "example": "Petra → Jordan." },
+    { "subject": "Chemistry", "topic": "Molar mass", "text": "Add the atomic masses: H = 1, C = 12, O = 16. Multiply by the number of each atom.", "example": "CO₂ = 12 + 2 × 16 = 44 g/mol." },
+    { "subject": "Mandarin", "topic": "School words", "text": "学校 xuéxiào school · 老师 lǎoshī teacher · 学生 xuésheng student · 同学 tóngxué classmate.", "example": "学校 means school." },
+    { "subject": "History", "topic": "Dates", "text": "1453 fall of Constantinople · 1789 French Revolution · 1918 Azerbaijan Democratic Republic · 1969 Moon landing.", "example": "The first Moon landing: 1969." }
+  ]
+}

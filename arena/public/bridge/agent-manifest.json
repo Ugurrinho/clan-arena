@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "clan_arena_commander"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

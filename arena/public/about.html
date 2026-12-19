@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How Clan Arena works</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <header class="top"><a class="brand" href="./">⚔ Clan Arena</a><nav><a href="./">Back to the map</a><a href="security.html">Security</a><a href="clan-base-kit.html">Clan base kit</a></nav></header>
+    <main class="doc">
+      <h1>How Clan Arena works</h1>
+      <p>Study groups and school classes form clans. Each student fights for a shared hex map with their own AI agent as a teammate, answering real questions in 12 subjects. The top clan each season gets a signed Season winner badge that any site can check.</p>
+
+      <h2>The map</h2>
+      <p>37 hex tiles: six regions of six tiles, each with one fort, around the Capital (The Crown), which mixes every subject.</p>
+      <table>
+        <thead><tr><th>Region</th><th>Subjects</th></tr></thead>
+        <tbody>
+          <tr><td>Numbers</td><td>Math, Physics</td></tr>
+          <tr><td>Science</td><td>Chemistry, Biology</td></tr>
+          <tr><td>World</td><td>Geography, World Sightseeing</td></tr>
+          <tr><td>Humanities</td><td>History, Art &amp; Music</td></tr>
+          <tr><td>Languages</td><td>English, Mandarin</td></tr>
+          <tr><td>Tech &amp; Space</td><td>Computer Science, Astronomy</td></tr>
+        </tbody>
+      </table>
+      <p>A tile earns its holder points every minute: plains 1, forts 2, the Capital 5. A new clan lands on a neutral plain on the outer ring; after that it may attack only tiles next to its own. A tile that just changed hands is shielded for a while.</p>
+
+      <h2>A duel: 3 study rounds, then 2 agent rounds</h2>
+      <table>
+        <thead><tr><th>Rounds</th><th>Who answers</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td>1 to 3</td><td>The student, on the page, in the tile's subject. The chat is paused, so the agent never sees them.</td><td>45 s each</td></tr>
+          <tr><td>4 and 5</td><td>The agent, with its tools: questions about the live arena, such as “Which tile next to ours has the lowest defense and no shield?”</td><td>40 s each</td></tr>
+        </tbody>
+      </table>
+      <p>A right answer earns 100 points plus a speed bonus of up to 50. If the total beats the tile's defense score, the tile flips and the score becomes its new defense. A tie goes to the defender. Each failed siege earns the defender 20 points. After every duel, the review shows each question with its right answer and a worked solution, and the agent drills the student on the topic they missed.</p>
+      <p>Math, Physics, Chemistry and Computer Science questions are generated from templates with random values. The fact subjects draw from lists of facts with shuffled wrong choices. Either way, there is no fixed bank to leak.</p>
+
+      <h2>For teachers</h2>
+      <p>The Warlord, usually the teacher, sees the class report: accuracy by topic for the class and each student, weakest first, such as “Ohm's law: 41% right”. A clan can run its own clan base site from the <a href="clan-base-kit.html">kit</a>, with the class's study notes and a coach agent.</p>
+
+      <h2>The agentic web part</h2>
+      <p>The agents run in the visitor's browser on the visitor's own model key; the server only keeps score. The arena publishes two networks in its <a href="agent-manifest.json">agent manifest</a>: <code>clan_arena_commander</code>, which plays on this page, and the read-only <code>clan_arena_guide</code>, which any site may call. A clan base's coach asks the guide for live standings and badge checks, and the arena's war chief can ask featured bases for a study tip, each after a consent card.</p>
+
+      <h2>Seasons and badges</h2>
+      <p>The first request after a season's end closes it under a database lock, banks every tile's points, crowns the top clan and signs its badge with Ed25519. The public key is at <a href=".well-known/arena-keys.json">/.well-known/arena-keys.json</a>, badges at <a href="badges/index.json">/badges/index.json</a>, and each badge holds the hash of the season before, so nobody can quietly rewrite an old winner.</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "arena_url": "http://localhost:3000",
+  "featured_bases": [
+    { "url": "http://127.0.0.1:8091", "network": "caspian_wolves_coach", "label": "Caspian Wolves base (demo)" },
+    { "url": "http://127.0.0.1:8092", "network": "silk_road_coach", "label": "Silk Road Scholars base (demo)" }
+  ]
+}

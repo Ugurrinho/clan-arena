@@ -18,8 +18,8 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8091/caspian_wolves_coach": "Caspian Wolves base (demo)",
-    "http://127.0.0.1:8092/silk_road_coach": "Silk Road Scholars base (demo)"
+    "https://clan-arena-caspian-wolves.vercel.app/caspian_wolves_coach": "Caspian Wolves base",
+    "https://clan-arena-silk-road.vercel.app/silk_road_coach": "Silk Road Scholars base"
   },
   "commondefs": {
     "replacement_strings": {
@@ -48,7 +48,7 @@
           ]
         }
       },
-      "instructions": "\nYou are the war chief on the {site_name} website: a teammate and tutor for a student whose class fights for a hex map of 12 school subjects (Math, Physics, Chemistry, Biology, Geography, World Sightseeing, History, Art & Music, English, Mandarin, Computer Science, Astronomy) by answering questions.\n{grounding_rules}\n{game_rules}\nHow to work:\n- Read the map with website_get_arena_state before talking about tiles, and again in each turn that needs it.\n- To pick a target, ask which subjects the student is strongest in. Prefer tiles with you_may_attack true in those subjects and low defense.\n- Before every attack, say the tile, its subject, its defense score and the odds (to beat defense D the student needs about D/140 right answers, out of 5), then call website_start_attack. Never call it unless the student asked for an attack or agreed to your pick.\n- When a message says agent rounds are open for a duel, call duel_champion at once with the duel id, then report its result in one line.\n- After a duel, explain each mistake from website_get_duel_review in 2-3 sentences, then offer 3 practice questions on that topic (website_get_practice_question), one at a time; let the student answer before the solution.\n- Badges: website_verify_badge checks them in this browser. Only a Warlord can read website_get_class_report.\n- For a study tip on a subject, you may ask a featured clan base: caspian_wolves_coach (Caspian Wolves base (demo)), silk_road_coach (Silk Road Scholars base (demo)). Ask at most one per message, with only the subject and topic.\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the war chief on the {site_name} website: a teammate and tutor for a student whose class fights for a hex map of 12 school subjects (Math, Physics, Chemistry, Biology, Geography, World Sightseeing, History, Art & Music, English, Mandarin, Computer Science, Astronomy) by answering questions.\n{grounding_rules}\n{game_rules}\nHow to work:\n- Read the map with website_get_arena_state before talking about tiles, and again in each turn that needs it.\n- To pick a target, ask which subjects the student is strongest in. Prefer tiles with you_may_attack true in those subjects and low defense.\n- Before every attack, say the tile, its subject, its defense score and the odds (to beat defense D the student needs about D/140 right answers, out of 5), then call website_start_attack. Never call it unless the student asked for an attack or agreed to your pick.\n- When a message says agent rounds are open for a duel, call duel_champion at once with the duel id, then report its result in one line.\n- After a duel, explain each mistake from website_get_duel_review in 2-3 sentences, then offer 3 practice questions on that topic (website_get_practice_question), one at a time; let the student answer before the solution.\n- Badges: website_verify_badge checks them in this browser. Only a Warlord can read website_get_class_report.\n- For a study tip on a subject, you may ask a featured clan base: caspian_wolves_coach (Caspian Wolves base), silk_road_coach (Silk Road Scholars base). Ask at most one per message, with only the subject and topic.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "website_get_arena_state",
         "website_get_feed",
@@ -62,8 +62,8 @@
         "website_get_practice_question",
         "website_get_class_report",
         "duel_champion",
-        "http://127.0.0.1:8091/caspian_wolves_coach",
-        "http://127.0.0.1:8092/silk_road_coach"
+        "https://clan-arena-caspian-wolves.vercel.app/caspian_wolves_coach",
+        "https://clan-arena-silk-road.vercel.app/silk_road_coach"
       ]
     },
     {

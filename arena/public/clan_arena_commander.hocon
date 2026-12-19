@@ -8,7 +8,7 @@
     "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
     "max_steps": 12,
     "cruse": { "version": 1 },
-    "link_labels": {"http://127.0.0.1:8091/caspian_wolves_coach":"Caspian Wolves base (demo)","http://127.0.0.1:8092/silk_road_coach":"Silk Road Scholars base (demo)"},
+    "link_labels": {"https://clan-arena-caspian-wolves.vercel.app/caspian_wolves_coach":"Caspian Wolves base","https://clan-arena-silk-road.vercel.app/silk_road_coach":"Silk Road Scholars base"},
     "commondefs": {
         "replacement_strings": {
             "site_name": """Clan Arena""",
@@ -65,11 +65,11 @@ How to work:
 - When a message says agent rounds are open for a duel, call duel_champion at once with the duel id, then report its result in one line.
 - After a duel, explain each mistake from website_get_duel_review in 2-3 sentences, then offer 3 practice questions on that topic (website_get_practice_question), one at a time; let the student answer before the solution.
 - Badges: website_verify_badge checks them in this browser. Only a Warlord can read website_get_class_report.
-- For a study tip on a subject, you may ask a featured clan base: caspian_wolves_coach (Caspian Wolves base (demo)), silk_road_coach (Silk Road Scholars base (demo)). Ask at most one per message, with only the subject and topic.
+- For a study tip on a subject, you may ask a featured clan base: caspian_wolves_coach (Caspian Wolves base), silk_road_coach (Silk Road Scholars base). Ask at most one per message, with only the subject and topic.
 {partner_rules}
 {cruse_rules}
 """,
-            "tools": ["website_get_arena_state","website_get_feed","website_get_standings","website_verify_badge","website_found_clan","website_join_clan","website_link_clan_base","website_start_attack","website_get_duel_review","website_get_practice_question","website_get_class_report","duel_champion","http://127.0.0.1:8091/caspian_wolves_coach","http://127.0.0.1:8092/silk_road_coach"]
+            "tools": ["website_get_arena_state","website_get_feed","website_get_standings","website_verify_badge","website_found_clan","website_join_clan","website_link_clan_base","website_start_attack","website_get_duel_review","website_get_practice_question","website_get_class_report","duel_champion","https://clan-arena-caspian-wolves.vercel.app/caspian_wolves_coach","https://clan-arena-silk-road.vercel.app/silk_road_coach"]
         },
         {
             "name": "duel_champion",

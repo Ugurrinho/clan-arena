@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "silk_road_coach",
+      "front_man": "silk_road_coach",
+      "aliases": [
+        "silk_road_coach"
+      ],
+      "url": "silk_road_coach"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

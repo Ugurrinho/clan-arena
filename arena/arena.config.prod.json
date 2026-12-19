@@ -1,0 +1,7 @@
+{
+  "arena_url": "https://clan-arena.vercel.app",
+  "featured_bases": [
+    { "url": "https://clan-arena-caspian-wolves.vercel.app", "network": "caspian_wolves_coach", "label": "Caspian Wolves base" },
+    { "url": "https://clan-arena-silk-road.vercel.app", "network": "silk_road_coach", "label": "Silk Road Scholars base" }
+  ]
+}

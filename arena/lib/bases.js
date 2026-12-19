@@ -90,7 +90,20 @@ export async function startBaseCheck(token, baseUrl) {
 // Step 2: the arena reads the base's files and checks them.
 export async function finishBaseCheck(token) {
   const m = await warlord(token);
-  const clan = await one("SELECT * FROM clans WHERE id = $1", [m.clan_id]);
+  return checkClanBase(m.clan_id);
+}
+
+// Link a demo clan's base with a code the operator put in the base's proof file. The same
+// fetch checks run as for any clan. Only the admin seed endpoint calls this.
+export async function linkDemoBase(clanId, baseUrl, code) {
+  const url = await checkUrl(String(baseUrl));
+  await query("UPDATE clans SET base_url = $1, base_code_hash = $2, base_verified_at = NULL WHERE id = $3 AND is_demo",
+    [url.origin, sha256(String(code)), clanId]);
+  return checkClanBase(clanId);
+}
+
+async function checkClanBase(clanId) {
+  const clan = await one("SELECT * FROM clans WHERE id = $1", [clanId]);
   if (!clan.base_url || !clan.base_code_hash) throw new GameError("Start the base check first.");
   const proof = await fetchSmallJson(new URL("/.well-known/clan-arena.json", clan.base_url));
   if (proof.clan_id !== clan.id || sha256(String(proof.code ?? "")) !== clan.base_code_hash) {

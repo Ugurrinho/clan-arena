@@ -44,8 +44,8 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://127.0.0.1:8091",
-    "http://127.0.0.1:8092"
+    "https://clan-arena-caspian-wolves.vercel.app",
+    "https://clan-arena-silk-road.vercel.app"
   ],
   "peer_policy": {
     "mode": "closed",

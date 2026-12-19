@@ -3,7 +3,9 @@
 // claims.
 import * as Game from "../lib/game.js";
 import { GameError } from "../lib/game.js";
-import { startBaseCheck, finishBaseCheck } from "../lib/bases.js";
+import { startBaseCheck, finishBaseCheck, linkDemoBase } from "../lib/bases.js";
+import { seedDemo } from "../lib/seed.js";
+import { timingSafeEqual } from "node:crypto";
 import { badge, badgeIndex, arenaKeys } from "../lib/season.js";
 
 const MAX_BODY = 8 * 1024;
@@ -90,6 +92,20 @@ export default async function handler(req, res) {
     if (api === "/clans/remove") return send(res, 200, await Game.removeMember(token, body.member_id));
     if (api === "/clans/base") {
       return send(res, 200, body.step === "finish" ? await finishBaseCheck(token) : await startBaseCheck(token, body.base_url));
+    }
+    // Operator only: seed the demo world once and link the demo bases.
+    if (api === "/admin/seed") {
+      const expected = Buffer.from(process.env.ADMIN_TOKEN || "");
+      const given = Buffer.from(String(req.headers["x-admin-token"] || ""));
+      if (expected.length < 24 || given.length !== expected.length || !timingSafeEqual(given, expected)) {
+        return send(res, 403, { ok: false, reason: "Forbidden." });
+      }
+      const seeded = body.seed === false ? { ok: true, skipped: true } : await seedDemo();
+      const bases = [];
+      for (const b of Array.isArray(body.bases) ? body.bases.slice(0, 5) : []) {
+        try { bases.push(await linkDemoBase(b.clan_id, b.url, b.code)); } catch (e) { bases.push({ ok: false, clan_id: b.clan_id, reason: e.message }); }
+      }
+      return send(res, 200, { ok: true, seeded, bases });
     }
     if (api === "/me/tutorial") return send(res, 200, await Game.markTutorial(token));
     if (api === "/duels") return send(res, 200, await Game.startDuel(token, body));
